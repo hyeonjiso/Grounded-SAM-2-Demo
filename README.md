@@ -1,3 +1,35 @@
+# Demo
+> 내부 데모를 위해 수정한 코드의 사용 방법입니다.
+1. `./sample_data` 폴더에 비디오 추가
+
+2. video를 frame image로 나누어 저장
+    
+```python
+python preprocess.py --video_name sample3
+```
+
+- Required
+    - `video_name` = 비디오 파일명 (확장자 제외)
+- Optional
+    - `video_dir` = 쪼갤 비디오가 들어있는 폴더명 (default = ./sample_data)
+    - `output_dir` = 비디오가 저장되는 곳 (default = "./notebooks/videos")
+    
+3. object detection & segmentation 후 annotated video 저장
+    
+```python
+python grounded_sam2_tracking_demo.py --video_name sample3 --object "pliers."
+```
+
+- Required
+    - `video_name` = 비디오 파일명 (확장자 제외)
+    - `object` = detecting 할 객체의 이름 (소문자 & 마지막 온점 필수)
+- Optional
+    - `frame_dir` = 비디오 프레임이 들어있는 곳 (위 코드의 output_dir) (default = "./notebooks/videos")
+    - `output_dir` = annotaed 비디오가 저장되는 곳 (default = “/.”)
+
+---
+# Original Repo
+> original github의 readme 입니다.
 # Grounded SAM 2: Ground and Track Anything in Videos
 
 **[IDEA-Research](https://github.com/idea-research)**
